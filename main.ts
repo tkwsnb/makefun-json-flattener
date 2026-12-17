@@ -1,11 +1,11 @@
-import {
+const {
   closeSync,
   openSync,
   readdirSync,
   readFileSync,
   writeFileSync,
   writeSync,
-} from "node:fs";
+} = process.getBuiltinModule("node:fs");
 
 const inDir = process.env.MAKEFUN_INPUT_DIR || "/input";
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";

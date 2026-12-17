@@ -6,7 +6,7 @@
 
 ## Design
 
-`main.ts` flattens an array of nested JSON objects to a deterministic dotted-column CSV using only Node.js `node:fs`:
+`main.ts` flattens an array of nested JSON objects to a deterministic dotted-column CSV using only Node.js `node:fs` (loaded synchronously via `process.getBuiltinModule("node:fs")` to avoid ESM loader startup overhead):
 
 - **Single parse & single walk**: Reads the `.in` file as UTF-8, decodes with native `JSON.parse`, and walks each row once recursively (depth <= 32). Empty nested objects `{}` register no column; `null` and `""` register their column without storing a cell value; arrays serialize with compact `JSON.stringify`; numbers and booleans convert directly via `String` without quoting.
 - **Null-prototype column registry & path trie**: Tracks unique column names in `Object.create(null)` backed by a null-prototype key trie so repeated nested paths avoid string concatenation and keys like `__proto__`, `constructor`, and `toString` remain safe own properties. Dotted keys and nested paths that resolve to the same name share one column index.
